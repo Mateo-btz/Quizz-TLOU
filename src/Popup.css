@@ -14,7 +14,7 @@
 .green-popup {
     background-color: green;
 }
-.popup svg {
+.popup svg, .popup i {
     font-size: 32px;
 }
 

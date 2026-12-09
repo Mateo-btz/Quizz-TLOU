@@ -1,9 +1,7 @@
-/* FONT-STYLE */
+/* FONT-STYLE : la police "Press Gothic" est déclarée dans public/index.html
+   (fichier local public/font/PressGothicPro.ttf) */
 
-@import url(//db.onlinewebfonts.com/c/d0a687dd2a0803f486cde808245bd3c5?family=Press+Gothic);
-@font-face {font-family: "Press Gothic"; src: url("//db.onlinewebfonts.com/t/d0a687dd2a0803f486cde808245bd3c5.eot"); src: url("//db.onlinewebfonts.com/t/d0a687dd2a0803f486cde808245bd3c5.eot?#iefix") format("embedded-opentype"), url("//db.onlinewebfonts.com/t/d0a687dd2a0803f486cde808245bd3c5.woff2") format("woff2"), url("//db.onlinewebfonts.com/t/d0a687dd2a0803f486cde808245bd3c5.woff") format("woff"), url("//db.onlinewebfonts.com/t/d0a687dd2a0803f486cde808245bd3c5.ttf") format("truetype"), url("//db.onlinewebfonts.com/t/d0a687dd2a0803f486cde808245bd3c5.svg#Press Gothic") format("svg"); }
-
-* { 
+* {
   margin: 0; 
   padding: 0; 
   box-sizing: border-box;
@@ -262,9 +260,54 @@ video#bgvid {
 }
 
 #mute {
-  margin-left: 45px;
-  margin-top: 15px;
   margin: 15px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+}
+
+.score-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* INFOBULLES (attribut data-tip, position via data-tip-pos) */
+
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #222;
+  color: white;
+  font-size: 13px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+[data-tip-pos="bottom"]:hover::after {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+[data-tip-pos="left"]:hover::after {
+  bottom: auto;
+  left: auto;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
 }
 
 /* BOX ET CONTAINERS */
@@ -281,13 +324,27 @@ video#bgvid {
   margin-right: auto;
 }
 
+.score-container {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
 .score-box {
   font-size: 20px;
   width: 60%;
   margin-left: auto;
   margin-right: auto;
-  position: relative;
-  top: 200px;
+}
+
+#imgclaqueur {
+  max-height: 40vh;
+  max-width: 100%;
+}
+
+@media (max-width: 500px) {
+  .score-box {
+    width: 95%;
+  }
 }
 
 .questions-container {
@@ -438,7 +495,7 @@ table {
   #mute {
     display: none;
   }
-  #joeldiv, #elliediv {
+  .joeldiv, .elliediv {
     display: none;
   }
   .hometitle {

@@ -1,28 +1,20 @@
-import firebase from "firebase/app";
-import 'firebase/auth';
-import 'firebase/firestore';
-import 'firebase/storage';
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { doc, getFirestore } from 'firebase/firestore';
 
+// Configuration web Firebase : ces valeurs ne sont pas secrètes, la sécurité
+// repose sur les règles Firestore (voir README).
 const firebaseConfig = {
-    apiKey: "AIzaSyCeXLdLSHU55T9c-yzB-ySXeopg_Hn-66E",
-    authDomain: "quiz-app-tlou.firebaseapp.com",
-    databaseURL: "https://quiz-app-tlou.firebaseio.com",
-    projectId: "quiz-app-tlou",
-    storageBucket: "quiz-app-tlou.appspot.com",
-    messagingSenderId: "869503758350",
-    appId: "1:869503758350:web:85272f8a40667f0b424c5f"
-  };
+  apiKey: 'AIzaSyCeXLdLSHU55T9c-yzB-ySXeopg_Hn-66E',
+  authDomain: 'quiz-app-tlou.firebaseapp.com',
+  projectId: 'quiz-app-tlou',
+  storageBucket: 'quiz-app-tlou.appspot.com',
+  messagingSenderId: '869503758350',
+  appId: '1:869503758350:web:85272f8a40667f0b424c5f',
+};
 
-  firebase.initializeApp(firebaseConfig);
-  
-class Firebase {
-  constructor() {
-      
-      this.auth = firebase.auth();
-      this.db = firebase.firestore();
-      this.storage = firebase.storage();
-  }
- user = uid => this.db.doc(`users/${uid}`);
-}
+const app = initializeApp(firebaseConfig);
 
-export default Firebase;
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const userDoc = uid => doc(db, 'users', uid);

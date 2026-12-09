@@ -1,7 +1,3 @@
-import Firebase from './firebase';
-import FirebaseContext from './context';
-
-
-
-export default Firebase;
-export { FirebaseContext };
+export { auth, db, userDoc } from './firebase';
+export { default as useAuthUser } from './useAuthUser';
+export { default as errorMessage } from './errors';
