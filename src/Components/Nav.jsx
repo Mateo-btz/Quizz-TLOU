@@ -33,30 +33,28 @@ const Nav = () => {
   };
 
   return (
-    <div className="container" id="nav-container">
-      <nav>
+    <header className="nav">
+      <div className="nav__left">
         {user ? (
-          <Link to="/Profil">
-            <span data-tip="Profil" data-tip-pos="bottom">
-              <img src={ellieAvatar} alt="Profil" id="avatar-nav" />
-            </span>
+          <Link to="/Profil" aria-label="Mon profil">
+            <img src={ellieAvatar} alt="" className="nav__avatar" />
           </Link>
         ) : (
           <>
-            <Link to="/Connexion"><button type="button" className="loginBtn">Connexion</button></Link>
-            <Link to="/Inscription"><button type="button" className="loginBtn">Inscription</button></Link>
+            <Link to="/Connexion" className="btn-tlou btn-tlou--small">Connexion</Link>
+            <Link to="/Inscription" className="btn-tlou btn-tlou--small">Inscription</Link>
           </>
         )}
-        <button
-          type="button"
-          id="mute"
-          aria-label={isPlaying ? 'Couper la musique' : 'Lancer la musique'}
-          onClick={toggleMusic}
-        >
-          <i className={`fas ${isPlaying ? 'fa-volume-up' : 'fa-volume-mute'}`} />
-        </button>
-      </nav>
-    </div>
+      </div>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label={isPlaying ? 'Couper la musique' : 'Lancer la musique'}
+        onClick={toggleMusic}
+      >
+        <i className={`fas ${isPlaying ? 'fa-volume-up' : 'fa-volume-mute'}`} />
+      </button>
+    </header>
   );
 };
 

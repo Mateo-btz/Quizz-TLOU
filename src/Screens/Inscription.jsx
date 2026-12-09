@@ -46,46 +46,27 @@ const Inscription = () => {
     && password === confirmPassword && !loading;
 
   return (
-    <>
-      <div className="container">
-        <h2>Inscrivez-vous gratuitement</h2>
-      </div>
-      <div className="container" id="login-container">
-        <div className="row">
-          <div className="col">
-            {error && <span className="error">{errorMessage(error)}</span>}
-            {passwordMismatch && <span className="error">Les mots de passe ne correspondent pas.</span>}
-            <div className="login-box">
-              <form onSubmit={handleSubmit}>
-                <label>
-                  <input onChange={handleChange} value={email} type="email" id="email" placeholder="Email" autoComplete="email" required />
-                </label>
-                <label>
-                  <input onChange={handleChange} value={pseudo} type="text" id="pseudo" placeholder="Pseudo" maxLength={20} required />
-                </label>
-                <label>
-                  <input onChange={handleChange} value={password} type="password" id="password" placeholder="Mot de passe (6 caractères min.)" autoComplete="new-password" required />
-                </label>
-                <label>
-                  <input onChange={handleChange} value={confirmPassword} type="password" id="confirmPassword" placeholder="Confirmation mot de passe" autoComplete="new-password" required />
-                </label>
-                <button className={`Btn btn-submit${canSubmit ? '' : ' disabled'}`} type="submit" disabled={!canSubmit}>
-                  Inscription
-                </button>
-              </form>
-            </div>
-          </div>
-          <div className="col">
-            <div className="joeldiv">
-              <img src={joel} alt="Joel" id="imgjoel" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="container">
-        <Link to="/"><button type="button" className="Btn" id="goHomeBtn">Retour au menu</button></Link>
-      </div>
-    </>
+    <main className="page">
+      <h1 className="page-title fade-in">Inscrivez-vous</h1>
+      <section className="panel auth fade-in">
+        <form className="auth__form" onSubmit={handleSubmit}>
+          {error && <span className="error">{errorMessage(error)}</span>}
+          {passwordMismatch && <span className="error">Les mots de passe ne correspondent pas.</span>}
+          <input className="field" onChange={handleChange} value={email} type="email" id="email" placeholder="Email" aria-label="Email" autoComplete="email" required />
+          <input className="field" onChange={handleChange} value={pseudo} type="text" id="pseudo" placeholder="Pseudo" aria-label="Pseudo" maxLength={20} required />
+          <input className="field" onChange={handleChange} value={password} type="password" id="password" placeholder="Mot de passe (6 caractères min.)" aria-label="Mot de passe" autoComplete="new-password" required />
+          <input className="field" onChange={handleChange} value={confirmPassword} type="password" id="confirmPassword" placeholder="Confirmation du mot de passe" aria-label="Confirmation du mot de passe" autoComplete="new-password" required />
+          <button className="btn-tlou" type="submit" disabled={!canSubmit}>
+            {loading ? 'Inscription…' : 'Inscription'}
+          </button>
+          <p className="auth__switch">
+            Déjà inscrit ? <Link to="/Connexion">Connectez-vous</Link>
+          </p>
+        </form>
+        <img src={joel} alt="Joel" className="auth__character" />
+      </section>
+      <Link to="/" className="btn-tlou btn-tlou--ghost btn-tlou--small">← Retour au menu</Link>
+    </main>
   );
 };
 

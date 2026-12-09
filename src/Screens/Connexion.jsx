@@ -26,39 +26,24 @@ function Connexion() {
   };
 
   return (
-    <>
-      <div className="container">
-        <h2>Connectez-vous</h2>
-      </div>
-      <div className="container" id="login-container">
-        <div className="row">
-          <div className="col">
-            {error && <span className="error">{errorMessage(error)}</span>}
-            <div className="login-box">
-              <form onSubmit={handleSubmit}>
-                <label>
-                  <input onChange={e => setEmail(e.target.value)} value={email} type="email" placeholder="Email" autoComplete="email" required />
-                </label>
-                <label>
-                  <input onChange={e => setPassword(e.target.value)} value={password} type="password" placeholder="Mot de passe" autoComplete="current-password" required />
-                </label>
-                <button className={`Btn btn-submit${canSubmit ? '' : ' disabled'}`} type="submit" disabled={!canSubmit}>
-                  Connexion
-                </button>
-              </form>
-            </div>
-          </div>
-          <div className="col">
-            <div className="elliediv">
-              <img src={ellie} alt="Ellie" id="imgellie" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="container">
-        <Link to="/"><button type="button" className="Btn" id="goHomeBtn">Retour au menu</button></Link>
-      </div>
-    </>
+    <main className="page">
+      <h1 className="page-title fade-in">Connectez-vous</h1>
+      <section className="panel auth fade-in">
+        <form className="auth__form" onSubmit={handleSubmit}>
+          {error && <span className="error">{errorMessage(error)}</span>}
+          <input className="field" onChange={e => setEmail(e.target.value)} value={email} type="email" placeholder="Email" aria-label="Email" autoComplete="email" required />
+          <input className="field" onChange={e => setPassword(e.target.value)} value={password} type="password" placeholder="Mot de passe" aria-label="Mot de passe" autoComplete="current-password" required />
+          <button className="btn-tlou" type="submit" disabled={!canSubmit}>
+            {loading ? 'Connexion…' : 'Connexion'}
+          </button>
+          <p className="auth__switch">
+            Pas encore de compte ? <Link to="/Inscription">Inscrivez-vous</Link>
+          </p>
+        </form>
+        <img src={ellie} alt="Ellie" className="auth__character" />
+      </section>
+      <Link to="/" className="btn-tlou btn-tlou--ghost btn-tlou--small">← Retour au menu</Link>
+    </main>
   );
 }
 

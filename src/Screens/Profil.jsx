@@ -28,25 +28,26 @@ const Profil = () => {
     );
   }, [user]);
 
-  if (!user || !userData) return <Loader />;
+  if (!user || !userData) {
+    return <main className="page"><Loader /></main>;
+  }
 
   return (
-    <div className="profil-box">
-      <div className="container" id="logout-container">
-        <div className="logout-box">
-          <Logout id="logout-desktop" />
+    <main className="page">
+      <section className="panel profile fade-in">
+        <div className="profile__info">
+          <span className="profile__label">Survivant</span>
+          <h1 className="profile__name">{userData.pseudo}</h1>
+          <span className="profile__label">Meilleur score</span>
+          <span className="profile__best">{userData.points || 0}</span>
+          <div className="btn-group">
+            <Link to="/Questions" className="btn-tlou">Jouer</Link>
+            <Link to="/" className="btn-tlou">Menu</Link>
+            <Logout />
+          </div>
         </div>
-      </div>
-      <div className="container" id="profil-container">
-        <h2>Survivant {userData.pseudo}</h2>
-        <h2>Meilleur score actuel : {userData.points || 0}</h2>
-        <Link to="/"><button type="button" className="Btn">Retour au menu</button></Link>
-        <div className="logout-box-mobile">
-          <Logout id="logout-mobile" />
-          <p className="deco-mobile">Déconnexion</p>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 
